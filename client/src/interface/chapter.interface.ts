@@ -18,6 +18,14 @@ export interface IUpdateChapter {
     sortOrder?: number;
 }
 
+// Course Relation
+export interface IChapterCourse {
+    id: string;
+    title: string;
+    slug: string;
+}
+
+// Chapter
 export interface IChapter {
     id: string;
     title: string;
@@ -31,8 +39,10 @@ export interface IChapter {
     createdById: string | null;
     createdAt: string;
     updatedAt: string;
+    course: IChapterCourse | null;
 }
 
+// Pagination Meta
 export interface IChapterMeta {
     page: number;
     limit: number;
@@ -40,6 +50,7 @@ export interface IChapterMeta {
     totalPages: number;
 }
 
+// Chapter Query
 export interface IChapterQuery {
     courseId?: string;
     searchTerm?: string;

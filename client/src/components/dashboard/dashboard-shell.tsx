@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, Suspense } from 'react';
 import {
     SidebarInset,
     SidebarProvider,
@@ -19,7 +19,16 @@ export default function DashboardShell({
 }: DashboardShellProps) {
     return (
         <SidebarProvider>
-            <DashboardSidebar role={userRole} />
+            <Suspense
+                fallback={
+                    <div
+                        className="hidden h-screen w-64 shrink-0 border-r bg-background md:block"
+                        aria-hidden="true"
+                    />
+                }
+            >
+                <DashboardSidebar role={userRole} />
+            </Suspense>
             <SidebarInset>
                 <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
                     <SidebarTrigger className="-ml-1" />

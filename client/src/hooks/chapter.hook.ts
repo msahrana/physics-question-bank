@@ -2,6 +2,7 @@ import {
     useMutation,
     useSuspenseQuery,
     useQueryClient,
+    useQuery,
 } from '@tanstack/react-query';
 
 import {
@@ -29,6 +30,14 @@ export function useCreateChapter() {
 }
 
 // Get All Chapters
+export function useGetAllChapters(params?: IChapterQuery) {
+    return useQuery({
+        queryKey: ['chapters', params],
+        queryFn: () => getAllChapters(params),
+    });
+}
+
+// Suspense Get All Chapters
 export function useSuspenseGetAllChapters(params?: IChapterQuery) {
     return useSuspenseQuery({
         queryKey: ['chapters', params],

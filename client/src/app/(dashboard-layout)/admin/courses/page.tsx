@@ -1,11 +1,21 @@
+import { Suspense } from 'react';
+import GetAllCourses from '@/components/modules/courses/GetAllCourses';
 
-
-const Courses = () => {
-  return (
-    <div>
-      <p>courses page</p>
-    </div>
-  )
+function CoursesLoading() {
+    return (
+        <div className="space-y-4 p-6">
+            <div className="h-8 w-48 animate-pulse rounded bg-gray-200" />
+            <div className="h-32 animate-pulse rounded bg-gray-200" />
+        </div>
+    );
 }
 
-export default Courses
+const CoursesPage = () => {
+    return (
+        <Suspense fallback={<CoursesLoading />}>
+            <GetAllCourses />
+        </Suspense>
+    );
+};
+
+export default CoursesPage;

@@ -30,8 +30,6 @@ export interface ICourse {
     isPublished: boolean;
     sortOrder: number;
     createdById: string | null;
-    createdAt: string;
-    updatedAt: string;
 
     _count: {
         chapters: number;
@@ -69,4 +67,16 @@ export interface ISingleCourseResponse {
     statusCode: number;
     message: string;
     data: ICourse;
+}
+
+export interface ICourse {
+    id: string;
+    title: string;
+    slug: string;
+    description: string | null;
+    accessType: CourseAccessType;
+    isPublished: boolean;
+    sortOrder: number;
+    createdAt?: string;
+    updatedAt?: string;
 }

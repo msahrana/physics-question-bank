@@ -1,6 +1,6 @@
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
-import { createCourse, getAllCourses, updateCourse, deleteCourse } from '@/api';
 import { ICreateCourse, ICourseQuery, IUpdateCourse } from '@/interface';
+import { createCourse, getAllCourses, updateCourse, deleteCourse } from '@/api';
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
 
 // Create Course
 export function useCreateCourse() {

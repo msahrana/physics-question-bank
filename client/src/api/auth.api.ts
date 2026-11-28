@@ -2,6 +2,7 @@ import {
     ICredentialLogin,
     ICredentialRegister,
     ICredentialVerifyOTP,
+    IGetAllUsersResponse,
 } from '@/interface';
 
 import apiClient from '@/lib/apiClient';
@@ -42,4 +43,8 @@ export function googleOAuth(payload: { idToken: string }) {
         method: 'POST',
         body: payload,
     });
+}
+
+export function getAllUsers() {
+    return apiClient<IGetAllUsersResponse>('/auth/all-users');
 }

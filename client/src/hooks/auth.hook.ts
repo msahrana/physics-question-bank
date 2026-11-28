@@ -1,6 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+    useMutation,
+    useQuery,
+    useQueryClient,
+    useSuspenseQuery,
+} from '@tanstack/react-query';
 
 import {
+    getAllUsers,
     getMe,
     googleOAuth,
     userLogin,
@@ -68,5 +74,12 @@ export function useGetMe() {
         queryKey: ['user'],
         queryFn: getMe,
         retry: false,
+    });
+}
+
+export function useSuspenseGetAllUsers() {
+    return useSuspenseQuery({
+        queryKey: ['all-users'],
+        queryFn: getAllUsers,
     });
 }

@@ -1,8 +1,10 @@
 'use client';
 
 import { useSuspenseGetAllCQQuestions } from '@/hooks';
+
 import type { CQQuestion } from './types';
 import CQQuestionCard from './components/cq-question-card';
+
 import './cq-questions.css';
 
 type CQQuestionsProps = {
@@ -10,13 +12,13 @@ type CQQuestionsProps = {
 };
 
 const CQQuestions = ({ chapterId }: CQQuestionsProps) => {
-    const { data } = useSuspenseGetAllCQQuestions();
+    const { data } = useSuspenseGetAllCQQuestions({
+        chapterId,
+        page: 1,
+        limit: 100,
+    });
 
-    const allQuestions: CQQuestion[] = data?.data ?? [];
-
-    const cqQuestions = allQuestions.filter(
-        (question) => question.chapter?.id === chapterId,
-    );
+    const cqQuestions: CQQuestion[] = data?.data ?? [];
 
     const chapterTitle = cqQuestions[0]?.chapter?.title ?? 'সৃজনশীল প্রশ্ন';
 
@@ -28,9 +30,11 @@ const CQQuestions = ({ chapterId }: CQQuestionsProps) => {
 
     return (
         <main className="cq-container">
-            <header className="cq-header">
+            <header className="cq-header text-center font-bold text-2xl py-2">
                 <h1>অধ্যায় : {chapterTitle}</h1>
+
                 <div className="cq-header-line" />
+
                 <p>{cqQuestions.length} টি সৃজনশীল প্রশ্ন</p>
             </header>
 

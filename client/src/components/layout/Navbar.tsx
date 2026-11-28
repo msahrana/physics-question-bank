@@ -21,15 +21,27 @@ import {
 
 import { UserRole } from '@/types';
 
+// ==========================================
+// Types
+// ==========================================
+
+interface NavbarUser {
+    id: string;
+    name: string;
+    email: string;
+    image?: string | null;
+    role: UserRole;
+}
+
 interface NavbarProps {
     isLoggedIn?: boolean;
-    user?: {
-        name: string;
-        image?: string | null;
-        role?: UserRole;
-    } | null;
+    user?: NavbarUser | null;
     onLogout?: () => void | Promise<void>;
 }
+
+// ==========================================
+// Navigation Data
+// ==========================================
 
 const navLinks = [
     { title: 'Home', href: '/' },
@@ -84,13 +96,27 @@ const profileLinks = [
     },
 ];
 
-// Update these routes according to your actual app routes.
-const dashboardRoute: Partial<Record<UserRole, string>> = {
+// ==========================================
+// Role Based Dashboard Routes
+// ==========================================
+
+const dashboardRoute: Record<UserRole, string> = {
     SUPER_ADMIN: '/admin',
     ADMIN: '/admin',
     TEACHER: '/teacher',
     STUDENT: '/student',
 };
+
+const roleLabels: Record<UserRole, string> = {
+    SUPER_ADMIN: 'Super Admin',
+    ADMIN: 'Admin',
+    TEACHER: 'Teacher',
+    STUDENT: 'Student',
+};
+
+// ==========================================
+// Navbar Component
+// ==========================================
 
 export default function Navbar({
     isLoggedIn = false,
@@ -99,10 +125,18 @@ export default function Navbar({
 }: NavbarProps) {
     const pathname = usePathname();
 
+    // ======================================
+    // States
+    // ======================================
+
     const [mobileOpen, setMobileOpen] = useState(false);
     const [courseOpen, setCourseOpen] = useState(false);
     const [profileOpen, setProfileOpen] = useState(false);
     const [expandedCourse, setExpandedCourse] = useState<string | null>(null);
+
+    // ======================================
+    // Refs
+    // ======================================
 
     const desktopCourseRef = useRef<HTMLDivElement>(null);
     const desktopProfileRef = useRef<HTMLDivElement>(null);
@@ -110,14 +144,24 @@ export default function Navbar({
 
     const previousPathname = useRef(pathname);
 
-    // Authenticated user's role
+    // ======================================
+    // Authentication
+    // ======================================
+
+    const authenticated = isLoggedIn || Boolean(user);
+
     const role = user?.role;
 
-    const dashboardHref = role
-        ? dashboardRoute[role] || '/student'
-        : '/student';
+    const dashboardHref = role ? dashboardRoute[role] : null;
 
-    // Close dropdowns when clicking outside
+    const displayName = user?.name || 'User';
+
+    const displayRole = role ? roleLabels[role] : 'Role unavailable';
+
+    // ======================================
+    // Close Dropdowns
+    // ======================================
+
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
             const target = event.target as Node;
@@ -142,7 +186,10 @@ export default function Navbar({
         };
     }, []);
 
-    // Close menus when route changes
+    // ======================================
+    // Close Menus On Route Change
+    // ======================================
+
     useEffect(() => {
         if (previousPathname.current !== pathname) {
             previousPathname.current = pathname;
@@ -154,6 +201,10 @@ export default function Navbar({
         }
     }, [pathname]);
 
+    // ======================================
+    // Helper Functions
+    // ======================================
+
     const closeMenus = () => {
         setMobileOpen(false);
         setCourseOpen(false);
@@ -162,12 +213,20 @@ export default function Navbar({
     };
 
     const isActive = (href: string) => {
-        if (href === '/') return pathname === '/';
+        if (!href) return false;
+
+        if (href === '/') {
+            return pathname === '/';
+        }
 
         return pathname === href || pathname.startsWith(`${href}/`);
     };
 
     const isCourseActive = courseLinks.some((course) => isActive(course.href));
+
+    const toggleCourse = (href: string) => {
+        setExpandedCourse((current) => (current === href ? null : href));
+    };
 
     const handleLogout = async () => {
         try {
@@ -178,6 +237,10 @@ export default function Navbar({
         }
     };
 
+    // ======================================
+    // Navigation Classes
+    // ======================================
+
     const navClass = (href: string) =>
         `text-sm font-semibold transition-colors ${
             isActive(href)
@@ -185,21 +248,20 @@ export default function Navbar({
                 : 'text-gray-600 hover:text-blue-600'
         }`;
 
-    const toggleCourse = (href: string) => {
-        setExpandedCourse((current) => (current === href ? null : href));
-    };
+    // ======================================
+    // Avatar Component
+    // ======================================
 
-    // Reusable avatar
     const Avatar = ({ size = 40 }: { size?: number }) => {
         if (user?.image) {
             return (
                 <Image
                     src={user.image}
-                    alt={user.name || 'User profile'}
+                    alt={displayName}
                     width={size}
                     height={size}
                     unoptimized
-                    className="rounded-full object-cover"
+                    className="rounded-full border border-gray-200 object-cover"
                     style={{
                         width: size,
                         height: size,
@@ -210,7 +272,7 @@ export default function Navbar({
 
         return (
             <div
-                className="flex items-center justify-center rounded-full bg-blue-100 text-blue-700"
+                className="flex shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700"
                 style={{
                     width: size,
                     height: size,
@@ -221,21 +283,34 @@ export default function Navbar({
         );
     };
 
-    // Reusable profile navigation links
+    // ======================================
+    // Profile Navigation
+    // ======================================
+
     const ProfileNavigation = () => (
         <>
-            <Link
-                href={dashboardHref}
-                onClick={closeMenus}
-                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
-                    isActive(dashboardHref)
-                        ? 'bg-blue-50 text-blue-700'
-                        : 'text-gray-700 hover:bg-gray-50'
-                }`}
-            >
-                <LayoutDashboard size={19} />
-                Dashboard
-            </Link>
+            {dashboardHref ? (
+                <Link
+                    href={dashboardHref}
+                    onClick={closeMenus}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
+                        isActive(dashboardHref)
+                            ? 'bg-blue-50 text-blue-700'
+                            : 'text-gray-700 hover:bg-gray-50'
+                    }`}
+                >
+                    <LayoutDashboard size={19} />
+                    Dashboard
+                </Link>
+            ) : (
+                <div
+                    className="flex cursor-not-allowed items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-400"
+                    title="User role is not available"
+                >
+                    <LayoutDashboard size={19} />
+                    Dashboard unavailable
+                </div>
+            )}
 
             {profileLinks.map((item) => {
                 const Icon = item.icon;
@@ -259,10 +334,53 @@ export default function Navbar({
         </>
     );
 
+    // ======================================
+    // Course Categories
+    // ======================================
+
+    const CourseCategories = ({ courseHref }: { courseHref: string }) => (
+        <div className="mb-2 ml-8 flex flex-col gap-1 border-l-2 border-blue-100 pl-4">
+            {questionTypes.map((type) => {
+                const Icon = type.icon;
+                const href = `${courseHref}/${type.slug}`;
+
+                return (
+                    <Link
+                        key={type.slug}
+                        href={href}
+                        onClick={closeMenus}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
+                            isActive(href)
+                                ? 'bg-blue-50 text-blue-700'
+                                : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600'
+                        }`}
+                    >
+                        <Icon size={17} />
+
+                        <div>
+                            <p className="text-sm font-semibold">
+                                {type.title}
+                            </p>
+
+                            <p className="text-[11px] text-gray-400">
+                                {type.subtitle}
+                            </p>
+                        </div>
+                    </Link>
+                );
+            })}
+        </div>
+    );
+
+    // ======================================
+    // Render
+    // ======================================
+
     return (
         <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur-md">
             <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 {/* Logo */}
+
                 <Link
                     href="/"
                     onClick={closeMenus}
@@ -274,7 +392,7 @@ export default function Navbar({
 
                     <div>
                         <span className="block text-xl font-extrabold tracking-tight text-gray-900">
-                            Physics
+                            Rana Physics
                             <span className="text-blue-600"> Academy</span>
                         </span>
 
@@ -285,8 +403,10 @@ export default function Navbar({
                 </Link>
 
                 {/* Desktop Navigation */}
+
                 <div className="hidden items-center gap-8 md:flex">
-                    {/* Home, About and Apply */}
+                    {/* Main Links */}
+
                     {navLinks.map((link) => (
                         <Link
                             key={link.href}
@@ -298,6 +418,7 @@ export default function Navbar({
                     ))}
 
                     {/* Courses Dropdown */}
+
                     <div ref={desktopCourseRef} className="relative">
                         <button
                             type="button"
@@ -315,7 +436,7 @@ export default function Navbar({
                             Courses
                             <ChevronDown
                                 size={16}
-                                className={`transition-transform duration-200 ${
+                                className={`transition-transform ${
                                     courseOpen ? 'rotate-180' : ''
                                 }`}
                             />
@@ -366,7 +487,7 @@ export default function Navbar({
 
                                             <ChevronDown
                                                 size={16}
-                                                className={`shrink-0 transition-transform duration-200 ${
+                                                className={`shrink-0 transition-transform ${
                                                     expandedCourse ===
                                                     course.href
                                                         ? 'rotate-180'
@@ -375,41 +496,10 @@ export default function Navbar({
                                             />
                                         </button>
 
-                                        {/* Question Categories */}
                                         {expandedCourse === course.href && (
-                                            <div className="mb-2 ml-8 flex flex-col gap-1 border-l-2 border-blue-100 pl-4">
-                                                {questionTypes.map((type) => {
-                                                    const Icon = type.icon;
-                                                    const href = `${course.href}/${type.slug}`;
-
-                                                    return (
-                                                        <Link
-                                                            key={type.slug}
-                                                            href={href}
-                                                            onClick={closeMenus}
-                                                            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
-                                                                isActive(href)
-                                                                    ? 'bg-blue-50 text-blue-700'
-                                                                    : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600'
-                                                            }`}
-                                                        >
-                                                            <Icon size={17} />
-
-                                                            <div>
-                                                                <p className="text-sm font-semibold">
-                                                                    {type.title}
-                                                                </p>
-
-                                                                <p className="text-[11px] text-gray-400">
-                                                                    {
-                                                                        type.subtitle
-                                                                    }
-                                                                </p>
-                                                            </div>
-                                                        </Link>
-                                                    );
-                                                })}
-                                            </div>
+                                            <CourseCategories
+                                                courseHref={course.href}
+                                            />
                                         )}
                                     </div>
                                 ))}
@@ -418,6 +508,7 @@ export default function Navbar({
                     </div>
 
                     {/* Contact */}
+
                     <Link
                         href="/contact-us"
                         className={navClass('/contact-us')}
@@ -426,7 +517,8 @@ export default function Navbar({
                     </Link>
 
                     {/* Authentication */}
-                    {!isLoggedIn ? (
+
+                    {!authenticated ? (
                         <Link
                             href="/login"
                             className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
@@ -434,7 +526,6 @@ export default function Navbar({
                             Login
                         </Link>
                     ) : (
-                        /* Desktop Profile Dropdown */
                         <div ref={desktopProfileRef} className="relative">
                             <button
                                 type="button"
@@ -460,17 +551,22 @@ export default function Navbar({
                             {profileOpen && (
                                 <div className="absolute right-0 top-14 w-64 overflow-hidden rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
                                     {/* User Information */}
+
                                     <div className="border-b border-gray-100 px-3 py-4">
                                         <div className="flex items-center gap-3">
                                             <Avatar size={42} />
 
                                             <div className="min-w-0">
                                                 <p className="truncate font-bold text-gray-900">
-                                                    {user?.name || 'Student'}
+                                                    {displayName}
                                                 </p>
 
-                                                <p className="mt-1 text-xs text-gray-400">
-                                                    {role || 'Student'}
+                                                <p className="mt-1 truncate text-xs text-gray-400">
+                                                    {user?.email || ''}
+                                                </p>
+
+                                                <p className="mt-1 text-xs font-semibold text-blue-600">
+                                                    {displayRole}
                                                 </p>
                                             </div>
                                         </div>
@@ -495,6 +591,7 @@ export default function Navbar({
                 </div>
 
                 {/* Mobile Menu Button */}
+
                 <button
                     type="button"
                     onClick={() => setMobileOpen((current) => !current)}
@@ -507,10 +604,12 @@ export default function Navbar({
             </nav>
 
             {/* Mobile Navigation */}
+
             {mobileOpen && (
                 <div className="border-t border-gray-100 bg-white px-5 py-5 shadow-lg md:hidden">
                     <div className="flex flex-col gap-1">
-                        {/* Home, About and Apply */}
+                        {/* Main Links */}
+
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
@@ -527,6 +626,7 @@ export default function Navbar({
                         ))}
 
                         {/* Mobile Courses */}
+
                         <button
                             type="button"
                             onClick={() => {
@@ -572,7 +672,7 @@ export default function Navbar({
 
                                             <ChevronDown
                                                 size={16}
-                                                className={`shrink-0 transition-transform ${
+                                                className={`transition-transform ${
                                                     expandedCourse ===
                                                     course.href
                                                         ? 'rotate-180'
@@ -581,7 +681,6 @@ export default function Navbar({
                                             />
                                         </button>
 
-                                        {/* Mobile Question Categories */}
                                         {expandedCourse === course.href && (
                                             <div className="mb-2 ml-3 flex flex-col gap-1 border-l-2 border-gray-100 pl-3">
                                                 {questionTypes.map((type) => {
@@ -612,6 +711,7 @@ export default function Navbar({
                         )}
 
                         {/* Contact */}
+
                         <Link
                             href="/contact-us"
                             onClick={closeMenus}
@@ -625,7 +725,8 @@ export default function Navbar({
                         </Link>
 
                         {/* Mobile Authentication */}
-                        {!isLoggedIn ? (
+
+                        {!authenticated ? (
                             <Link
                                 href="/login"
                                 onClick={closeMenus}
@@ -651,11 +752,11 @@ export default function Navbar({
 
                                         <div className="text-left">
                                             <span className="block text-sm font-semibold text-gray-700">
-                                                {user?.name || 'Student'}
+                                                {displayName}
                                             </span>
 
-                                            <span className="text-xs text-gray-400">
-                                                {role || 'Student'}
+                                            <span className="text-xs text-blue-600">
+                                                {displayRole}
                                             </span>
                                         </div>
                                     </div>

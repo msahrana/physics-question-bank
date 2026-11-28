@@ -4,6 +4,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import Providers from '@/providers';
 import AuthenticatedLayout from '@/components/layout/AuthenticatedLayout';
+import { Toaster } from '@/components/ui/toast';
 
 const inter = Inter({
     subsets: ['latin'],
@@ -53,7 +54,11 @@ export default function RootLayout({
         >
             <body className="flex min-h-full flex-col">
                 <Providers>
-                    <AuthenticatedLayout>{children}</AuthenticatedLayout>
+                    <AuthenticatedLayout>
+                        {children}
+
+                        <Toaster />
+                    </AuthenticatedLayout>
                 </Providers>
             </body>
         </html>

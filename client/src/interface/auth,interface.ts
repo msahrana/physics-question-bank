@@ -1,3 +1,10 @@
+
+export type UserRole =
+    | 'SUPER_ADMIN'
+    | 'ADMIN'
+    | 'TEACHER'
+    | 'STUDENT';
+
 export interface ICredentialRegister {
     name: string;
     email: string;
@@ -22,7 +29,7 @@ export interface IUser {
     id: string;
     name: string;
     email: string;
-    role: string;
+    role: UserRole;
     image: string | null;
 }
 

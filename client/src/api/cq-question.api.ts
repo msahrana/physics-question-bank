@@ -3,13 +3,28 @@ import apiClient from '@/lib/apiClient';
 import {
     ICreateCQQuestion,
     IUpdateCQQuestion,
+    ICreateCQPart,
+    IUpdateCQPart,
+    IBulkCreateCQQuestion,
     ICQQuestionQuery,
     ICQQuestionResponse,
 } from '@/interface';
 
+// ============================================
+// CQ QUESTION CRUD
+// ============================================
+
 // Create CQ Question
 export function createCQQuestion(payload: ICreateCQQuestion) {
     return apiClient('/cq-question', {
+        method: 'POST',
+        body: payload,
+    });
+}
+
+// Create Bulk CQ Questions
+export function createBulkCQQuestions(payload: IBulkCreateCQQuestion) {
+    return apiClient('/cq-question/bulk', {
         method: 'POST',
         body: payload,
     });
@@ -55,13 +70,26 @@ export function getAllCQQuestions(
 
     const queryString = queryParams.toString();
 
-    return apiClient(`/cq-question${queryString ? `?${queryString}` : ''}`, {
+    return apiClient(
+        `/cq-question${queryString ? `?${queryString}` : ''}`,
+        {
+            method: 'GET',
+        },
+    );
+}
+
+// Get Single CQ Question
+export function getSingleCQQuestion(id: string) {
+    return apiClient(`/cq-question/${id}`, {
         method: 'GET',
     });
 }
 
 // Update CQ Question
-export function updateCQQuestion(id: string, payload: IUpdateCQQuestion) {
+export function updateCQQuestion(
+    id: string,
+    payload: IUpdateCQQuestion,
+) {
     return apiClient(`/cq-question/${id}`, {
         method: 'PATCH',
         body: payload,
@@ -73,4 +101,47 @@ export function deleteCQQuestion(id: string) {
     return apiClient(`/cq-question/${id}`, {
         method: 'DELETE',
     });
+}
+
+// ============================================
+// CQ PART CRUD
+// ============================================
+
+// Create Individual CQ Part
+export function createCQPart(
+    cqQuestionId: string,
+    payload: ICreateCQPart,
+) {
+    return apiClient(`/cq-question/${cqQuestionId}/parts`, {
+        method: 'POST',
+        body: payload,
+    });
+}
+
+// Update Individual CQ Part
+export function updateCQPart(
+    cqQuestionId: string,
+    partId: string,
+    payload: IUpdateCQPart,
+) {
+    return apiClient(
+        `/cq-question/${cqQuestionId}/parts/${partId}`,
+        {
+            method: 'PATCH',
+            body: payload,
+        },
+    );
+}
+
+// Delete Individual CQ Part
+export function deleteCQPart(
+    cqQuestionId: string,
+    partId: string,
+) {
+    return apiClient(
+        `/cq-question/${cqQuestionId}/parts/${partId}`,
+        {
+            method: 'DELETE',
+        },
+    );
 }

@@ -1,18 +1,19 @@
 import { Suspense } from 'react';
+
 import CQQuestions from '@/components/modules/questions/cq/cq-questions';
 
-type PageProps = {
+interface PageProps {
     params: Promise<{
         chapterId: string;
     }>;
-};
+}
 
 function CQQuestionsSkeleton() {
     return (
         <div className="space-y-6">
             {[1, 2, 3].map((item) => (
                 <div
-                    key={`cq-skeleton-${item}`}
+                    key={item}
                     className="h-48 animate-pulse rounded-xl border bg-gray-100"
                 />
             ))}

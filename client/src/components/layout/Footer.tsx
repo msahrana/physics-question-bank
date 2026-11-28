@@ -67,7 +67,7 @@ export default function Footer() {
 
                             <div>
                                 <h2 className="text-xl font-extrabold tracking-tight text-white">
-                                    Physics
+                                    Rana Physics
                                     <span className="text-blue-500">
                                         {' '}
                                         Academy

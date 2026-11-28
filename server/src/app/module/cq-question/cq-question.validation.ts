@@ -1,12 +1,14 @@
 import { z } from 'zod';
-
 import {
     Difficulty,
     QuestionStatus,
     CQPartType,
 } from '../../../../generated/prisma/enums';
 
-// CQ Part Schema
+// ============================================
+// CQ PART SCHEMA
+// ============================================
+
 const cqPartSchema = z.object({
     label: z.string().trim().min(1, 'Part label is required'),
 
@@ -14,38 +16,82 @@ const cqPartSchema = z.object({
 
     question: z.json(),
 
+    questionText: z.string().trim().nullable().optional(),
+
     answer: z.json().optional(),
+
+    answerText: z.string().trim().nullable().optional(),
+
+    sortOrder: z.number().int().min(0).optional(),
 });
 
-// Create CQ Question Schema
+// Create one CQ Part
+const createCQPartSchema = cqPartSchema;
+
+// Update one CQ Part
+const updateCQPartSchema = cqPartSchema
+    .partial()
+    .refine((data) => Object.keys(data).length > 0, {
+        message: 'At least one field is required to update',
+    });
+
+// ============================================
+// CQ QUESTION CONTENT SCHEMA
+// ============================================
+
+const cqQuestionContentSchema = z.object({
+    type: z.literal('CREATIVE'),
+
+    language: z.enum(['bn', 'en']).default('bn'),
+
+    stimulus: z.object({
+        content: z.string().trim().min(1, 'Stimulus content is required'),
+    }),
+
+    parts: z.array(cqPartSchema).min(1, 'At least one part is required'),
+});
+
+// ============================================
+// CREATE CQ QUESTION
+// ============================================
+
 const createCQQuestionSchema = z.object({
     questionNo: z.number().int().positive(),
 
-    question: z.object({
-        type: z.literal('CREATIVE'),
+    question: cqQuestionContentSchema,
 
-        language: z.enum(['bn', 'en']).default('bn'),
-
-        stimulus: z.object({
-            content: z.string().trim().min(1),
-        }),
-
-        parts: z.array(cqPartSchema).min(1),
-    }),
+    questionText: z.string().trim().nullable().optional(),
 
     chapterId: z.uuid(),
+
+    stimulusId: z.uuid().nullable().optional(),
 
     difficulty: z.enum(Difficulty).default(Difficulty.MEDIUM),
 
     status: z.enum(QuestionStatus).default(QuestionStatus.DRAFT),
 
     isPremium: z.boolean().default(false),
+
+    source: z.string().trim().nullable().optional(),
+
+    sourceYear: z.number().int().nullable().optional(),
+
+    sortOrder: z.number().int().min(0).optional(),
+
+    publishedAt: z.coerce.date().nullable().optional(),
+
+    photoUrl: z.url().nullable().optional(),
 });
 
-// Update CQ Question Schema
+// ============================================
+// UPDATE COMPLETE CQ QUESTION
+// ============================================
+
 const updateCQQuestionSchema = z
     .object({
-        question: z.json().optional(),
+        questionNo: z.number().int().positive().optional(),
+
+        question: cqQuestionContentSchema.partial().optional(),
 
         questionText: z.string().trim().nullable().optional(),
 
@@ -59,7 +105,7 @@ const updateCQQuestionSchema = z
 
         sourceYear: z.number().int().nullable().optional(),
 
-        sortOrder: z.number().int().optional(),
+        sortOrder: z.number().int().min(0).optional(),
 
         publishedAt: z.coerce.date().nullable().optional(),
 
@@ -68,14 +114,15 @@ const updateCQQuestionSchema = z
         chapterId: z.uuid().optional(),
 
         stimulusId: z.uuid().nullable().optional(),
-
-        parts: z.array(cqPartSchema).optional(),
     })
     .refine((data) => Object.keys(data).length > 0, {
         message: 'At least one field is required to update',
     });
 
-// Get All CQ Questions Query Schema
+// ============================================
+// GET ALL CQ QUESTIONS QUERY
+// ============================================
+
 const getAllCQQuestionsSchema = z.object({
     query: z.object({
         searchTerm: z.string().optional(),
@@ -96,16 +143,21 @@ const getAllCQQuestionsSchema = z.object({
     }),
 });
 
-// Bulk Create CQ Questions Schema
+// ============================================
+// BULK CREATE CQ QUESTIONS
+// ============================================
+
 const bulkCreateCQQuestionSchema = z.object({
     chapterId: z.uuid(),
 
     questions: z
         .array(
             z.object({
+                questionNo: z.number().int().positive().optional(),
+
                 question: z.json(),
 
-                questionText: z.string().optional(),
+                questionText: z.string().nullable().optional(),
 
                 difficulty: z.enum(Difficulty).optional(),
 
@@ -113,17 +165,17 @@ const bulkCreateCQQuestionSchema = z.object({
 
                 isPremium: z.boolean().optional(),
 
-                source: z.string().optional(),
+                source: z.string().nullable().optional(),
 
-                sourceYear: z.number().int().optional(),
+                sourceYear: z.number().int().nullable().optional(),
 
-                sortOrder: z.number().int().optional(),
+                sortOrder: z.number().int().min(0).optional(),
 
-                publishedAt: z.coerce.date().optional(),
+                publishedAt: z.coerce.date().nullable().optional(),
 
-                photoUrl: z.url().optional(),
+                photoUrl: z.url().nullable().optional(),
 
-                stimulusId: z.uuid().optional(),
+                stimulusId: z.uuid().nullable().optional(),
 
                 parts: z.array(cqPartSchema).optional(),
             }),
@@ -131,9 +183,19 @@ const bulkCreateCQQuestionSchema = z.object({
         .min(1, 'At least one question is required'),
 });
 
+// ============================================
+// EXPORT VALIDATION
+// ============================================
+
 export const CQQuestionValidation = {
+    // CQ Question
     createCQQuestionSchema,
     updateCQQuestionSchema,
     getAllCQQuestionsSchema,
     bulkCreateCQQuestionSchema,
+
+    // CQ Part
+    cqPartSchema,
+    createCQPartSchema,
+    updateCQPartSchema,
 };

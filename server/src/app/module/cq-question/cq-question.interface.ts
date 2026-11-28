@@ -1,50 +1,81 @@
-import type { Prisma } from '../../../../generated/prisma/browser';
+import type { Prisma } from '../../../../generated/prisma/client';
+
 import {
     Difficulty,
     QuestionStatus,
     CQPartType,
 } from '../../../../generated/prisma/enums';
 
-export interface ICQPart {
-    label: string;
+// ========================================
+// CQ PART INTERFACES
+// ========================================
+
+export interface ICreateCQPart {
     type: CQPartType;
-    question: unknown;
-    answer?: unknown;
-    questionText?: string;
-    answerText?: string;
+    question: Prisma.InputJsonValue;
+
+    questionText?: string | null;
+    answer?: Prisma.InputJsonValue | null;
+    answerText?: string | null;
+
     sortOrder?: number;
 }
 
+export interface IUpdateCQPart {
+    type?: CQPartType;
+    label?: string;
+
+    question?: Prisma.InputJsonValue;
+    questionText?: string | null;
+
+    answer?: Prisma.InputJsonValue | null;
+    answerText?: string | null;
+
+    sortOrder?: number;
+}
+
+// ========================================
+// CQ STIMULUS INTERFACE
+// ========================================
+
 export interface ICreateCQStimulus {
     title?: string;
-    content: unknown;
+    content: Prisma.InputJsonValue;
     contentText?: string;
 }
 
+// ========================================
+// CREATE CQ QUESTION
+// ========================================
+
 export interface ICreateCQQuestion {
-    question: unknown;
-    questionText?: string;
+    question: Prisma.InputJsonValue;
+    questionText?: string | null;
 
     difficulty?: Difficulty;
     status?: QuestionStatus;
     isPremium?: boolean;
 
-    source?: string;
-    sourceYear?: number;
+    source?: string | null;
+    sourceYear?: number | null;
     sortOrder?: number;
 
-    publishedAt?: Date;
-    photoUrl?: string;
+    publishedAt?: Date | null;
+    photoUrl?: string | null;
 
     chapterId: string;
 
     stimulus?: ICreateCQStimulus;
-    stimulusId?: string;
+    stimulusId?: string | null;
 
-    parts?: ICQPart[];
+    parts?: ICreateCQPart[];
 
     createdById?: string;
 }
+
+// ========================================
+// UPDATE CQ QUESTION
+// ========================================
 
 export interface IUpdateCQQuestion {
     question?: Prisma.InputJsonValue;
@@ -63,20 +94,30 @@ export interface IUpdateCQQuestion {
 
     chapterId?: string;
     stimulusId?: string | null;
-
-    parts?: ICQPart[];
 }
+
+// ========================================
+// CQ QUESTION FILTER
+// ========================================
 
 export interface ICQQuestionFilterRequest {
     searchTerm?: string;
+
     chapterId?: string;
     stimulusId?: string;
+
     difficulty?: Difficulty;
     status?: QuestionStatus;
+
     isPremium?: boolean;
+
     page?: number;
     limit?: number;
 }
+
+// ========================================
+// CQ QUESTION META
+// ========================================
 
 export interface ICQQuestionMeta {
     page: number;
@@ -85,24 +126,23 @@ export interface ICQQuestionMeta {
     totalPages: number;
 }
 
+// ========================================
+// CQ QUESTION RESPONSE
+// ========================================
+
 export interface ICQQuestionResponse {
     success: boolean;
     message: string;
+
     data: {
         data: unknown[];
         meta: ICQQuestionMeta;
     };
 }
 
-// export interface IBulkCreateCQQuestion {
-//     chapterId: string;
-//     createdById?: string;
-
-//     questions: Omit<
-//         ICreateCQQuestion,
-//         'chapterId' | 'createdById'
-//     >[];
-// }
+// ========================================
+// BULK CREATE CQ QUESTION
+// ========================================
 
 export interface IBulkCQQuestionItem extends Omit<
     ICreateCQQuestion,
@@ -112,5 +152,6 @@ export interface IBulkCQQuestionItem extends Omit<
 export interface IBulkCreateCQQuestion {
     chapterId: string;
     createdById?: string;
+
     questions: IBulkCQQuestionItem[];
 }

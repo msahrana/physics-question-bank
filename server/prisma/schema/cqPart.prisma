@@ -1,24 +1,28 @@
-
 model CQPart {
-  id           String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  label        String
+  label String
+  type  CQPartType
+
+  // Question
   question     Json
   questionText String?
 
-  answer       Json?
-  
-  type         CQPartType
+  // Answer
+  answer     Json?
+  answerText String?
 
-  answerText   String?
-  
-  sortOrder    Int         @default(0)
+  // Marks
+  marks Int @default(1)
 
+  sortOrder Int @default(0)
+
+  // CQ Question Relation
   cqQuestionId String
-  cqQuestion   CQQuestion @relation(  fields: [cqQuestionId],  references: [id],  onDelete: Cascade)
+  cqQuestion   CQQuestion @relation(  fields: [cqQuestionId],  references: [id], onDelete: Cascade)
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([cqQuestionId, type])
   @@index([cqQuestionId, sortOrder])

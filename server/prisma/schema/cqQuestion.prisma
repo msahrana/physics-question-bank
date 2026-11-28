@@ -1,5 +1,5 @@
 model CQQuestion {
-  id          String         @id @default(uuid())
+  id          String @id @default(uuid())
   questionNo  Int
   question    Json
 
@@ -10,20 +10,24 @@ model CQQuestion {
 
   source      String?
   sourceYear  Int?
-  sortOrder   Int            @default(0)
+  sortOrder   Int      @default(0)
   publishedAt DateTime?
   photoUrl    String?
 
+  // Chapter Relation
   chapterId String
   chapter   Chapter @relation(  fields: [chapterId],  references: [id],  onDelete: Cascade)
 
+  // Stimulus Relation
   stimulusId String?
-  stimulus   Stimulus? @relation(  fields: [stimulusId],  references: [id],  onDelete: Cascade)
+  stimulus   Stimulus? @relation(  fields: [stimulusId],  references: [id],  onDelete: SetNull)
 
+  // CQ Parts Relation
   parts CQPart[]
 
+  // Creator Relation
   createdById String?
-  createdBy   User? @relation(  "CQCreator",  fields: [createdById],  references: [id],  onDelete: SetNull)
+  createdBy   User? @relation(  "CQCreator",  fields: [createdById],  references: [id],onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -34,6 +38,6 @@ model CQQuestion {
   @@index([stimulusId])
   @@index([createdById])
   @@index([status, publishedAt])
-  
+
   @@map("cq_questions")
 }

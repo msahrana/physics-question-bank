@@ -1,16 +1,29 @@
 import httpStatus from 'http-status';
-
+import type { Request, Response } from 'express';
 import { CQQuestionServices } from './cq-question.service';
 import { catchAsync } from '../../utils/catchAsync';
-import type { Request, Response } from 'express';
 import { sendResponse } from '../../utils/sendResponse';
+
+import type {
+    ICreateCQQuestion,
+    IUpdateCQQuestion,
+    ICreateCQPart,
+    IUpdateCQPart,
+    IBulkCreateCQQuestion,
+    ICQQuestionFilterRequest,
+} from './cq-question.interface';
 
 // ========================================
 // Create CQ Question
 // ========================================
 
 const createCQQuestion = catchAsync(async (req: Request, res: Response) => {
-    const result = await CQQuestionServices.createCQQuestionIntoDB(req.body);
+    const payload = req.body as ICreateCQQuestion;
+
+    const result = await CQQuestionServices.createCQQuestionIntoDB({
+        ...payload,
+        createdById: req.user?.id,
+    });
 
     sendResponse(res, {
         statusCode: httpStatus.CREATED,
@@ -21,16 +34,39 @@ const createCQQuestion = catchAsync(async (req: Request, res: Response) => {
 });
 
 // ========================================
+// Bulk Create CQ Questions
+// ========================================
+
+const createBulkCQQuestion = catchAsync(async (req: Request, res: Response) => {
+    const payload = req.body as Omit<IBulkCreateCQQuestion, 'createdById'>;
+
+    const result = await CQQuestionServices.createBulkCQQuestionIntoDB({
+        ...payload,
+        createdById: req.user?.id,
+    });
+
+    sendResponse(res, {
+        statusCode: httpStatus.CREATED,
+        success: true,
+        message: 'Bulk CQ Questions created successfully',
+        data: result,
+    });
+});
+
+// ========================================
 // Get All CQ Questions
 // ========================================
 
 const getAllCQQuestions = catchAsync(async (req: Request, res: Response) => {
-    const filters = {
-        searchTerm: req.query.searchTerm as string,
-        chapterId: req.query.chapterId as string,
-        stimulusId: req.query.stimulusId as string,
-        difficulty: req.query.difficulty as any,
-        status: req.query.status as any,
+    const filters: ICQQuestionFilterRequest = {
+        searchTerm: req.query.searchTerm as string | undefined,
+        chapterId: req.query.chapterId as string | undefined,
+        stimulusId: req.query.stimulusId as string | undefined,
+
+        difficulty: req.query
+            .difficulty as ICQQuestionFilterRequest['difficulty'],
+
+        status: req.query.status as ICQQuestionFilterRequest['status'],
 
         isPremium:
             req.query.isPremium === undefined
@@ -57,10 +93,8 @@ const getAllCQQuestions = catchAsync(async (req: Request, res: Response) => {
 // ========================================
 
 const getSingleCQQuestion = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
-
     const result = await CQQuestionServices.getSingleCQQuestionFromDB(
-        id as string,
+        req.params.id as string,
     );
 
     sendResponse(res, {
@@ -76,11 +110,11 @@ const getSingleCQQuestion = catchAsync(async (req: Request, res: Response) => {
 // ========================================
 
 const updateCQQuestion = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const payload = req.body as IUpdateCQQuestion;
 
     const result = await CQQuestionServices.updateCQQuestionIntoDB(
-        id as string,
-        req.body,
+        req.params.id as string,
+        payload,
     );
 
     sendResponse(res, {
@@ -96,9 +130,7 @@ const updateCQQuestion = catchAsync(async (req: Request, res: Response) => {
 // ========================================
 
 const deleteCQQuestion = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
-
-    await CQQuestionServices.deleteCQQuestionFromDB(id as string);
+    await CQQuestionServices.deleteCQQuestionFromDB(req.params.id as string);
 
     sendResponse(res, {
         statusCode: httpStatus.OK,
@@ -109,32 +141,79 @@ const deleteCQQuestion = catchAsync(async (req: Request, res: Response) => {
 });
 
 // ========================================
-// Create Bulk CQ Question
+// Create CQ Part
 // ========================================
 
-const createBulkCQQuestion = catchAsync(async (req, res) => {
-    const result = await CQQuestionServices.createBulkCQQuestionIntoDB({
-        ...req.body,
-        createdById: req.user?.id,
-    });
+const createCQPart = catchAsync(async (req: Request, res: Response) => {
+    const payload = req.body as ICreateCQPart;
+
+    const result = await CQQuestionServices.createCQPartIntoDB(
+        req.params.id as string,
+        payload,
+    );
 
     sendResponse(res, {
         statusCode: httpStatus.CREATED,
         success: true,
-        message: 'Bulk CQ Questions created successfully',
+        message: 'CQ Question part created successfully',
         data: result,
     });
 });
 
 // ========================================
-// Export
+// Update CQ Part
+// ========================================
+
+const updateCQPart = catchAsync(async (req: Request, res: Response) => {
+    const payload = req.body as IUpdateCQPart;
+
+    const result = await CQQuestionServices.updateCQPartIntoDB(
+        req.params.id as string,
+        req.params.partId as string,
+        payload,
+    );
+
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        message: 'CQ Question part updated successfully',
+        data: result,
+    });
+});
+
+// ========================================
+// Delete CQ Part
+// ========================================
+
+const deleteCQPart = catchAsync(async (req: Request, res: Response) => {
+    const result = await CQQuestionServices.deleteCQPartFromDB(
+        req.params.id as string,
+        req.params.partId as string,
+    );
+
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        message: 'CQ Question part deleted successfully',
+        data: result,
+    });
+});
+
+// ========================================
+// Export Controllers
 // ========================================
 
 export const CQQuestionControllers = {
+    // CQ Question CRUD
     createCQQuestion,
+    createBulkCQQuestion,
     getAllCQQuestions,
     getSingleCQQuestion,
     updateCQQuestion,
     deleteCQQuestion,
-    createBulkCQQuestion,
+
+    // CQ Part CRUD
+    createCQPart,
+    updateCQPart,
+    deleteCQPart,
 };

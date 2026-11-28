@@ -1,11 +1,13 @@
-import { Prisma } from '../../../../generated/prisma/client';
+import { CQPartType, Prisma } from '../../../../generated/prisma/client';
 import { prisma } from '../../lib/prisma';
 import { AppError } from '../../utils/AppError';
 import { CQ_PART_LABEL_MAP } from './cq-question.constant';
 import type {
     IBulkCreateCQQuestion,
     ICQQuestionFilterRequest,
+    ICreateCQPart,
     ICreateCQQuestion,
+    IUpdateCQPart,
     IUpdateCQQuestion,
 } from './cq-question.interface';
 import httpStatus from 'http-status';
@@ -161,11 +163,12 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
         limit = 10,
     } = filters;
 
-    const skip = (page - 1) * limit;
+    const currentPage = Math.max(1, page);
+    const currentLimit = Math.max(1, limit);
+    const skip = (currentPage - 1) * currentLimit;
 
     const andConditions: Prisma.CQQuestionWhereInput[] = [];
 
-    // Search
     if (searchTerm) {
         andConditions.push({
             OR: [
@@ -185,7 +188,6 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
         });
     }
 
-    // Filters
     if (chapterId) {
         andConditions.push({ chapterId });
     }
@@ -206,15 +208,14 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
         andConditions.push({ isPremium });
     }
 
-    const whereConditions: Prisma.CQQuestionWhereInput =
+    const where: Prisma.CQQuestionWhereInput =
         andConditions.length > 0 ? { AND: andConditions } : {};
 
     const [data, total] = await prisma.$transaction([
         prisma.cQQuestion.findMany({
-            where: whereConditions,
-
+            where,
             skip,
-            take: limit,
+            take: currentLimit,
 
             orderBy: [{ questionNo: 'asc' }, { createdAt: 'desc' }],
 
@@ -225,15 +226,12 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
                         title: true,
                     },
                 },
-
                 stimulus: true,
-
                 parts: {
                     orderBy: {
                         sortOrder: 'asc',
                     },
                 },
-
                 createdBy: {
                     select: {
                         id: true,
@@ -241,7 +239,6 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
                         email: true,
                     },
                 },
-
                 _count: {
                     select: {
                         parts: true,
@@ -250,18 +247,16 @@ const getAllCQQuestionsFromDB = async (filters: ICQQuestionFilterRequest) => {
             },
         }),
 
-        prisma.cQQuestion.count({
-            where: whereConditions,
-        }),
+        prisma.cQQuestion.count({ where }),
     ]);
 
     return {
         data,
         meta: {
-            page,
-            limit,
+            page: currentPage,
+            limit: currentLimit,
             total,
-            totalPages: Math.ceil(total / limit),
+            totalPages: Math.ceil(total / currentLimit),
         },
     };
 };
@@ -309,7 +304,7 @@ const updateCQQuestionIntoDB = async (
     id: string,
     payload: IUpdateCQQuestion,
 ) => {
-    const { parts, chapterId, stimulusId, ...questionData } = payload;
+    const { chapterId, stimulusId, ...questionData } = payload;
 
     const existingQuestion = await prisma.cQQuestion.findUnique({
         where: { id },
@@ -317,66 +312,50 @@ const updateCQQuestionIntoDB = async (
     });
 
     if (!existingQuestion) {
-        throw new AppError(404, 'CQ Question not found!');
+        throw new AppError(httpStatus.NOT_FOUND, 'CQ Question not found!');
     }
 
-    const result = await prisma.$transaction(async (tx) => {
-        return tx.cQQuestion.update({
-            where: { id },
+    const result = await prisma.cQQuestion.update({
+        where: { id },
 
-            data: {
-                ...questionData,
+        data: {
+            ...questionData,
 
-                ...(questionData.question !== undefined && {
-                    question: questionData.question as Prisma.InputJsonValue,
-                }),
+            ...(questionData.question !== undefined && {
+                question: questionData.question as Prisma.InputJsonValue,
+            }),
 
-                ...(chapterId && {
-                    chapter: {
-                        connect: { id: chapterId },
-                    },
-                }),
+            ...(chapterId !== undefined && {
+                chapter: {
+                    connect: { id: chapterId },
+                },
+            }),
 
-                ...(stimulusId !== undefined && {
-                    stimulus: stimulusId
-                        ? { connect: { id: stimulusId } }
-                        : { disconnect: true },
-                }),
+            ...(stimulusId !== undefined && {
+                stimulus: stimulusId
+                    ? { connect: { id: stimulusId } }
+                    : { disconnect: true },
+            }),
+        },
 
-                // Replace parts only when parts is provided
-                ...(parts !== undefined && {
-                    parts: {
-                        deleteMany: {},
+        include: {
+            chapter: true,
+            stimulus: true,
 
-                        create: parts.map((part) => ({
-                            label: CQ_PART_LABEL_MAP[part.type],
-                            type: part.type,
-
-                            question: part.question as Prisma.InputJsonValue,
-
-                            answer:
-                                part.answer !== undefined
-                                    ? (part.answer as Prisma.InputJsonValue)
-                                    : Prisma.JsonNull,
-                        })),
-                    },
-                }),
-            },
-
-            include: {
-                chapter: true,
-                stimulus: true,
-                parts: true,
-
-                createdBy: {
-                    select: {
-                        id: true,
-                        name: true,
-                        email: true,
-                    },
+            parts: {
+                orderBy: {
+                    sortOrder: 'asc',
                 },
             },
-        });
+
+            createdBy: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                },
+            },
+        },
     });
 
     return result;
@@ -393,14 +372,12 @@ const deleteCQQuestionFromDB = async (id: string) => {
     });
 
     if (!existingQuestion) {
-        throw new AppError(404, 'CQ Question not found!');
+        throw new AppError(httpStatus.NOT_FOUND, 'CQ Question not found!');
     }
 
-    const result = await prisma.cQQuestion.delete({
+    return await prisma.cQQuestion.delete({
         where: { id },
     });
-
-    return result;
 };
 
 // ========================================
@@ -547,6 +524,157 @@ const createBulkCQQuestionIntoDB = async (payload: IBulkCreateCQQuestion) => {
     return result;
 };
 
+// Create a new CQ Part
+
+const createCQPartIntoDB = async (
+    cqQuestionId: string,
+    payload: ICreateCQPart,
+) => {
+    const cqQuestion = await prisma.cQQuestion.findUnique({
+        where: { id: cqQuestionId },
+        select: { id: true },
+    });
+
+    if (!cqQuestion) {
+        throw new AppError(httpStatus.NOT_FOUND, 'CQ Question not found!');
+    }
+
+    const label = CQ_PART_LABEL_MAP[payload.type];
+
+    if (!label) {
+        throw new AppError(httpStatus.BAD_REQUEST, 'Invalid CQ part type!');
+    }
+
+    try {
+        return await prisma.cQPart.create({
+            data: {
+                label,
+                type: payload.type,
+
+                question: payload.question,
+
+                questionText: payload.questionText ?? null,
+
+                answer:
+                    payload.answer === undefined
+                        ? Prisma.JsonNull
+                        : payload.answer === null
+                          ? Prisma.JsonNull
+                          : payload.answer,
+
+                answerText: payload.answerText ?? null,
+
+                sortOrder: payload.sortOrder ?? 0,
+
+                cqQuestion: {
+                    connect: { id: cqQuestionId },
+                },
+            },
+        });
+    } catch (error) {
+        if (
+            error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === 'P2002'
+        ) {
+            throw new AppError(
+                httpStatus.CONFLICT,
+                'This part type already exists in this CQ Question!',
+            );
+        }
+
+        throw error;
+    }
+};
+
+// Update a specific CQ Part
+
+const updateCQPartIntoDB = async (
+    cqQuestionId: string,
+    partId: string,
+    payload: IUpdateCQPart,
+) => {
+    const existingPart = await prisma.cQPart.findFirst({
+        where: {
+            id: partId,
+            cqQuestionId,
+        },
+    });
+
+    if (!existingPart) {
+        throw new AppError(httpStatus.NOT_FOUND, 'CQ Question part not found!');
+    }
+
+    const updateData: Prisma.CQPartUpdateInput = {
+        ...(payload.question !== undefined && {
+            question: payload.question,
+        }),
+
+        ...(payload.questionText !== undefined && {
+            questionText: payload.questionText,
+        }),
+
+        ...(payload.answer !== undefined && {
+            answer: payload.answer === null ? Prisma.JsonNull : payload.answer,
+        }),
+
+        ...(payload.answerText !== undefined && {
+            answerText: payload.answerText,
+        }),
+
+        ...(payload.sortOrder !== undefined && {
+            sortOrder: payload.sortOrder,
+        }),
+
+        ...(payload.type !== undefined && {
+            type: payload.type,
+            label: CQ_PART_LABEL_MAP[payload.type],
+        }),
+
+        ...(payload.label !== undefined && {
+            label: payload.label,
+        }),
+    };
+
+    try {
+        return await prisma.cQPart.update({
+            where: { id: partId },
+            data: updateData,
+        });
+    } catch (error) {
+        if (
+            error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === 'P2002'
+        ) {
+            throw new AppError(
+                httpStatus.CONFLICT,
+                'This part type already exists in this CQ Question!',
+            );
+        }
+
+        throw error;
+    }
+};
+
+// Delete a specific CQ Part
+const deleteCQPartFromDB = async (cqQuestionId: string, partId: string) => {
+    const existingPart = await prisma.cQPart.findFirst({
+        where: {
+            id: partId,
+            cqQuestionId,
+        },
+    });
+
+    if (!existingPart) {
+        throw new AppError(httpStatus.NOT_FOUND, 'CQ Question part not found!');
+    }
+
+    return await prisma.cQPart.delete({
+        where: {
+            id: partId,
+        },
+    });
+};
+
 // ========================================
 // Export
 // ========================================
@@ -558,4 +686,7 @@ export const CQQuestionServices = {
     updateCQQuestionIntoDB,
     deleteCQQuestionFromDB,
     createBulkCQQuestionIntoDB,
+    createCQPartIntoDB,
+    updateCQPartIntoDB,
+    deleteCQPartFromDB,
 };

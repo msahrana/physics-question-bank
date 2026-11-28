@@ -2,28 +2,19 @@ import { z } from 'zod';
 
 // Create Chapter Validation
 const createChapterValidation = z.object({
-    body: z.object({
-        title: z.string().trim().min(1, 'Chapter title is required'),
+    title: z.string().trim().min(1, 'Chapter title is required'),
 
-        chapterNo: z
-            .number()
-            .int('Chapter number must be an integer')
-            .positive('Chapter number must be positive'),
+    chapterNo: z.number().int().positive(),
 
-        courseId: z.uuid('Invalid course ID'),
+    courseId: z.uuid('Invalid course ID'),
 
-        description: z.string().optional().nullable(),
+    description: z.string().optional().nullable(),
 
-        thumbnail: z
-            .string()
-            .url('Invalid thumbnail URL')
-            .optional()
-            .nullable(),
+    thumbnail: z.string().url().optional().nullable(),
 
-        isPublished: z.boolean().optional(),
+    isPublished: z.boolean().optional(),
 
-        sortOrder: z.number().int().optional(),
-    }),
+    sortOrder: z.number().int().optional(),
 });
 
 // Update Chapter Validation

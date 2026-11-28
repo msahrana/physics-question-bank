@@ -85,7 +85,15 @@ const getAllChaptersIntoDB = async (query: IChapterQuery) => {
             take: limit,
             orderBy: {
                 sortOrder,
-                // asc or desc
+            },
+            include: {
+                course: {
+                    select: {
+                        id: true,
+                        title: true,
+                        slug: true,
+                    },
+                },
             },
         }),
 

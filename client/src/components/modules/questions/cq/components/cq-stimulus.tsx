@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { CQStimulusProps } from '../types';
 import { extractImage, extractText } from '../utils';
 
@@ -15,7 +16,7 @@ const CQStimulus = ({ stimulus, photoUrl, questionNo }: CQStimulusProps) => {
 
             {stimulusImage && (
                 <div className="cq-stimulus-image">
-                    <img
+                    <Image
                         src={stimulusImage}
                         alt={`প্রশ্ন ${questionNo} এর উদ্দীপক`}
                     />

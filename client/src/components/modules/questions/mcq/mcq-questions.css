@@ -1,0 +1,728 @@
+/* =========================================
+   MCQ Questions Section
+========================================= */
+
+.mcq-questions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.mcq-questions__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mcq-questions__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0f172a;
+}
+
+.mcq-questions__count {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   Question List
+========================================= */
+
+.mcq-questions__list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* =========================================
+   Question Card
+========================================= */
+
+.mcq-question-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    color: #1e293b;
+}
+
+.mcq-question-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mcq-question-card__number {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mcq-question-card__difficulty {
+    flex-shrink: 0;
+    padding: 4px 11px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* =========================================
+   Stimulus
+========================================= */
+
+.mcq-stimulus {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    padding: 15px;
+    border-left: 3px solid #2563eb;
+    border-radius: 7px;
+    background: #f8fafc;
+}
+
+.mcq-stimulus__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mcq-stimulus__label {
+    color: #1d4ed8;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mcq-stimulus__question-no {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.mcq-stimulus__text {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: 400;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    color: #1e293b;
+}
+
+.mcq-stimulus__image-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.mcq-stimulus__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+/* =========================================
+   Question Text
+========================================= */
+
+.mcq-question-card__question {
+    width: 100%;
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: 400;
+    color: #1e293b;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   MCQ Options
+========================================= */
+
+.mcq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.mcq-options__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+/* Individual Option */
+
+.mcq-option {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.mcq-option:hover:not(:disabled) {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.mcq-option:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.mcq-option:disabled {
+    cursor: default;
+}
+
+.mcq-option__label {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.mcq-option__text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+}
+
+.mcq-option__icon {
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Selected Option */
+
+.mcq-option--selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+/* Correct Option */
+
+.mcq-option--correct {
+    border-color: #16a34a;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+/* Wrong Option */
+
+.mcq-option--wrong {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* =========================================
+   Answer Button
+========================================= */
+
+.mcq-options__actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.mcq-options__answer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.mcq-options__answer-btn:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.mcq-options__answer-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mcq-options__answer-btn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Answer Result
+========================================= */
+
+.mcq-options__result {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mcq-options__correct-text {
+    color: #16a34a;
+}
+
+.mcq-options__wrong-text {
+    color: #dc2626;
+}
+
+/* =========================================
+   Explanation
+========================================= */
+
+.mcq-options__explanation {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 16px;
+    border-left: 3px solid #16a34a;
+    border-radius: 6px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+.mcq-options__explanation strong {
+    font-weight: 700;
+}
+
+.mcq-options__explanation p {
+    margin: 4px 0 0;
+    white-space: pre-line;
+}
+
+/* =========================================
+   Question Footer
+========================================= */
+
+.mcq-question-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================================
+   Empty State
+========================================= */
+
+.mcq-questions__empty {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 40px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.mcq-questions__empty h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.mcq-questions__empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   Pagination
+========================================= */
+
+.mcq-questions__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.mcq-questions__pagination button {
+    padding: 8px 15px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.mcq-questions__pagination button:hover:not(:disabled) {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.mcq-questions__pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mcq-questions__pagination span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* =========================================
+   Responsive - Tablet
+========================================= */
+
+@media (max-width: 768px) {
+    .mcq-question-card {
+        padding: 18px;
+    }
+
+    .mcq-options__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+/* =========================================
+   Responsive - Mobile
+========================================= */
+
+@media (max-width: 640px) {
+    .mcq-questions {
+        gap: 16px;
+    }
+
+    .mcq-questions__title {
+        font-size: 21px;
+    }
+
+    .mcq-questions__list {
+        gap: 16px;
+    }
+
+    .mcq-question-card {
+        padding: 14px;
+        border-radius: 9px;
+    }
+
+    .mcq-question-card__header {
+        margin-bottom: 12px;
+    }
+
+    .mcq-question-card__number {
+        font-size: 16px;
+    }
+
+    .mcq-stimulus {
+        padding: 12px;
+        margin-bottom: 14px;
+    }
+
+    .mcq-stimulus__text,
+    .mcq-question-card__question {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .mcq-question-card__question {
+        margin-bottom: 14px;
+    }
+
+    .mcq-options__list {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .mcq-option {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .mcq-options__answer-btn {
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    .mcq-options__explanation {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .mcq-questions__pagination {
+        gap: 10px;
+    }
+
+    .mcq-questions__pagination button {
+        padding: 7px 11px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   Print
+========================================= */
+
+@media print {
+    .mcq-options__answer-btn {
+        display: none;
+    }
+
+    .mcq-question-card {
+        border: 1px solid #999999;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .mcq-option--correct {
+        background: transparent;
+        color: #000000;
+        border: 1px solid #000000;
+    }
+
+    .mcq-options__explanation {
+        background: transparent;
+        color: #000000;
+        border-left: 2px solid #000000;
+    }
+
+    .mcq-questions__pagination {
+        display: none;
+    }
+}
+
+/* =========================================
+   MCQ Chapter Grid
+========================================= */
+
+.mcq-chapters {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.mcq-chapters__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mcq-chapters__title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.mcq-chapters__description {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Grid */
+
+.mcq-chapters__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+/* =========================================
+   Chapter Card
+========================================= */
+
+.mcq-chapter-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 181px;
+    padding: 19px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.mcq-chapter-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Card Header */
+
+.mcq-chapter-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mcq-chapter-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.mcq-chapter-card__count {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Chapter Title */
+
+.mcq-chapter-card__title {
+    margin: 0 0 16px;
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* View All Button */
+
+.mcq-chapter-card__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    margin-top: auto;
+    padding: 9px 14px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.mcq-chapter-card__link:hover {
+    background: #1d4ed8;
+}
+
+.mcq-chapter-card__link:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Tablet
+========================================= */
+
+@media (max-width: 1024px) {
+    .mcq-chapters__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media (max-width: 640px) {
+    .mcq-chapters {
+        gap: 18px;
+    }
+
+    .mcq-chapters__grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .mcq-chapters__title {
+        font-size: 21px;
+    }
+
+    .mcq-chapter-card {
+        min-height: 170px;
+        padding: 16px;
+    }
+
+    .mcq-chapter-card__title {
+        font-size: 17px;
+    }
+}

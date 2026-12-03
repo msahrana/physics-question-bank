@@ -9,11 +9,10 @@ import CQChapterCard from './components/cq-chapter-card';
 export function CQChapters() {
     // Fetch all chapters
     const { data: chapterResponse } = useSuspenseGetAllChapters();
+    const chapters = chapterResponse?.data ?? [];
 
     // Fetch all CQ questions
     const { data: cqResponse } = useSuspenseGetAllCQQuestions();
-
-    const chapters = chapterResponse?.data ?? [];
     const questions = cqResponse?.data ?? [];
 
     return (

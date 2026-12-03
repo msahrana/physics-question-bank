@@ -5,6 +5,7 @@ import {
     IUpdateMCQQuestion,
     IBulkCreateMCQQuestion,
     IMCQQuestionQuery,
+    IMCQQuestionResponse,
 } from '@/interface';
 
 // Create
@@ -24,7 +25,9 @@ export function createMCQQuestionBulk(payload: IBulkCreateMCQQuestion) {
 }
 
 // Get All
-export function getAllMCQQuestions(params?: IMCQQuestionQuery) {
+export function getAllMCQQuestions(
+    params?: IMCQQuestionQuery,
+): Promise<IMCQQuestionResponse> {
     const queryParams = new URLSearchParams();
 
     if (params?.searchTerm) queryParams.set('searchTerm', params.searchTerm);
@@ -47,9 +50,12 @@ export function getAllMCQQuestions(params?: IMCQQuestionQuery) {
 
     const queryString = queryParams.toString();
 
-    return apiClient(`/mcq-question${queryString ? `?${queryString}` : ''}`, {
-        method: 'GET',
-    });
+    return apiClient<IMCQQuestionResponse>(
+        `/mcq-question${queryString ? `?${queryString}` : ''}`,
+        {
+            method: 'GET',
+        },
+    );
 }
 
 // Update

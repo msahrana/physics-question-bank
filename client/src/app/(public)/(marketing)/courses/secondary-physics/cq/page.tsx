@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-
 import { CQChapters } from '@/components/modules/questions/cq/cq-chapters';
 
 const skeletonItems = [

@@ -27,12 +27,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     title: {
         default:
-            'Physics Question Bank | Beyond Questions, Towards Excellence.',
-        template: '%s | Physics Question Bank',
+            'Rana Physics Academy | Beyond Questions, Towards Excellence.',
+        template: '%s | Rana Physics Academy',
     },
     description:
-        'Physics Question Bank – Beyond Questions, Towards Excellence.',
-    applicationName: 'Physics Question Bank',
+        'Rana Physics Academy – Beyond Questions, Towards Excellence.',
+    applicationName: 'Rana Physics Academy',
 };
 
 export default function RootLayout({

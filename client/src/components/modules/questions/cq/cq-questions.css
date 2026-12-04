@@ -186,7 +186,12 @@
 }
 
 /* Same font size for stimulus and question parts */
-.cq-stimulus-text,
+.cq-stimulus-text {
+    font-size: 18px;
+    line-height: 1.8;
+    font-weight: 800;
+}
+
 .cq-part-text {
     font-size: 18px;
     line-height: 1.8;

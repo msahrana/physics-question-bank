@@ -131,3 +131,286 @@
     @apply font-sans;
   }
 }
+
+
+/* Main Background */
+.physics-loader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #ffffff 0%, #eff6ff 65%, #dbeafe 100%);
+}
+
+/* Main Content */
+.physics-loader__content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+    padding: 24px;
+}
+
+/* Loader Animation */
+.physics-loader__animation {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 190px;
+}
+
+/* Outer Ring */
+.physics-loader__outer-ring {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 2px solid rgba(59, 130, 246, 0.12);
+    border-radius: 50%;
+}
+
+/* Progress Ring */
+.physics-loader__progress-ring {
+    position: absolute;
+    inset: 0;
+    border: 9px solid transparent;
+    border-top-color: #2563eb;
+    border-right-color: #06b6d4;
+    border-bottom-color: #6366f1;
+    border-left-color: #8b5cf6;
+    border-radius: 50%;
+    animation: physics-spin 1.8s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.25));
+}
+
+/* Atom */
+.physics-loader__atom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #4f46e5, #06b6d4);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.3);
+    animation: atom-float 2s ease-in-out infinite;
+}
+
+.physics-loader__atom svg {
+    width: 70px;
+    height: 70px;
+    color: white;
+    stroke-width: 1.5;
+    animation: atom-rotate 8s linear infinite;
+}
+
+/* Branding */
+.physics-loader__branding h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    background: linear-gradient(90deg, #1d4ed8, #4f46e5, #0891b2);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.physics-loader__branding p {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Loading Text */
+.physics-loader__text span {
+    display: block;
+    color: #1e40af;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.physics-loader__text p {
+    margin-top: 7px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Loading Dots */
+.physics-loader__dots {
+    display: flex;
+    gap: 8px;
+}
+
+.physics-loader__dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2563eb;
+    animation: dot-bounce 1.2s infinite ease-in-out;
+}
+
+.physics-loader__dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.physics-loader__dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Background Decorations */
+.physics-loader__decoration {
+    position: absolute;
+    color: #3b82f6;
+    opacity: 0.13;
+    pointer-events: none;
+}
+
+.physics-loader__decoration svg {
+    width: 65px;
+    height: 65px;
+    stroke-width: 1.4;
+}
+
+.decoration-1 {
+    top: 16%;
+    left: 12%;
+    font-size: 48px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.decoration-2 {
+    top: 15%;
+    right: 12%;
+    font-size: 45px;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.decoration-3 {
+    top: 40%;
+    left: 5%;
+}
+
+.decoration-4 {
+    top: 28%;
+    right: 5%;
+}
+
+.decoration-5 {
+    bottom: 17%;
+    right: 8%;
+}
+
+.decoration-6 {
+    top: 45%;
+    right: 25%;
+}
+
+.decoration-7 {
+    bottom: 15%;
+    left: 13%;
+}
+
+/* Animations */
+@keyframes physics-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes atom-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes atom-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes dot-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+    30% {
+        transform: translateY(-9px);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .physics-loader__animation {
+        width: 150px;
+        height: 150px;
+    }
+
+    .physics-loader__outer-ring {
+        width: 150px;
+        height: 150px;
+    }
+
+    .physics-loader__atom {
+        width: 85px;
+        height: 85px;
+    }
+
+    .physics-loader__atom svg {
+        width: 58px;
+        height: 58px;
+    }
+
+    .physics-loader__branding h1 {
+        font-size: 24px;
+    }
+
+    .physics-loader__decoration {
+        opacity: 0.08;
+    }
+}
+
+/* Dark Mode */
+.dark .physics-loader {
+    background: radial-gradient(
+        circle at center,
+        #172554 0%,
+        #0f172a 65%,
+        #020617 100%
+    );
+}
+
+.dark .physics-loader__branding p,
+.dark .physics-loader__text p {
+    color: #94a3b8;
+}
+
+.dark .physics-loader__text span {
+    color: #93c5fd;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .physics-loader__progress-ring,
+    .physics-loader__atom,
+    .physics-loader__atom svg,
+    .physics-loader__dots span {
+        animation: none;
+    }
+}

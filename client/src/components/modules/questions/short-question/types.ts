@@ -64,3 +64,16 @@ export type ShortQuestionResponse = {
     data: ShortQuestion[];
     meta: ShortQuestionMeta;
 };
+
+export interface IChapter {
+    id: string;
+    title: string;
+    slug: string;
+    chapterNo: number;
+    courseId: string;
+    course?: {
+        id: string;
+        title: string;
+        slug: string;
+    };
+}

@@ -26,7 +26,7 @@ function CQChaptersSkeleton() {
 export default function CQPage() {
     return (
         <Suspense fallback={<CQChaptersSkeleton />}>
-            <CQChapters />
+            <CQChapters courseSlug="ssc-physics" />
         </Suspense>
     );
 }

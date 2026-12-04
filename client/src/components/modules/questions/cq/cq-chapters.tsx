@@ -4,16 +4,24 @@ import {
     useSuspenseGetAllChapters,
     useSuspenseGetAllCQQuestions,
 } from '@/hooks';
+
 import CQChapterCard from './components/cq-chapter-card';
 
-export function CQChapters() {
-    // Fetch all chapters
-    const { data: chapterResponse } = useSuspenseGetAllChapters();
-    const chapters = chapterResponse?.data ?? [];
+type CQChaptersProps = {
+    courseSlug: string;
+};
 
-    // Fetch all CQ questions
+export function CQChapters({ courseSlug }: CQChaptersProps) {
+    const { data: chapterResponse } = useSuspenseGetAllChapters();
     const { data: cqResponse } = useSuspenseGetAllCQQuestions();
+
+    const chapters = chapterResponse?.data ?? [];
     const questions = cqResponse?.data ?? [];
+
+    // Filter chapters by selected course
+    const courseChapters = chapters.filter(
+        (chapter) => chapter.course?.slug === courseSlug,
+    );
 
     return (
         <section className="space-y-6">
@@ -26,7 +34,7 @@ export function CQChapters() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {chapters.map((chapter) => {
+                {courseChapters.map((chapter) => {
                     const questionCount = questions.filter(
                         (question) => question.chapterId === chapter.id,
                     ).length;
@@ -37,14 +45,15 @@ export function CQChapters() {
                             chapterId={chapter.id}
                             title={chapter.title}
                             questionCount={questionCount}
+                            courseSlug={courseSlug}
                         />
                     );
                 })}
             </div>
 
-            {chapters.length === 0 && (
+            {courseChapters.length === 0 && (
                 <p className="text-center text-muted-foreground">
-                    No chapters found.
+                    No chapters found for this course.
                 </p>
             )}
         </section>

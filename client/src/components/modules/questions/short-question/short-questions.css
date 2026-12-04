@@ -1,15 +1,18 @@
-/* =================================
-   Short Question Chapters
-================================= */
+/* =========================================
+   Short Questions Chapter Section
+========================================= */
 
 .short-question-chapters {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 22px;
+    box-sizing: border-box;
 }
 
-/* Header */
+/* =========================================
+   Header
+========================================= */
 
 .short-question-chapters__header {
     display: flex;
@@ -21,45 +24,52 @@
 
 .short-question-chapters__header h2 {
     margin: 0;
-    color: #172554;
-    font-size: 22px;
+    color: #0f172a;
+    font-size: 24px;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 .short-question-chapters__header p {
-    margin: 6px 0 0;
+    margin: 5px 0 0;
     color: #64748b;
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .short-question-chapters__header > span {
     color: #64748b;
     font-size: 14px;
+    white-space: nowrap;
 }
 
-/* Grid */
+/* =========================================
+   Chapter Grid
+========================================= */
 
 .short-question-chapters__grid {
-    width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
 }
 
-/* Card */
+/* =========================================
+   Chapter Card
+========================================= */
 
 .short-question-chapter-card {
-    min-width: 0;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
-    padding: 20px;
+    min-width: 0;
+    min-height: 164px;
+    padding: 17px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    text-decoration: none;
-    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease,
@@ -67,157 +77,265 @@
 }
 
 .short-question-chapter-card:hover {
-    border-color: #93c5fd;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
-    transform: translateY(-3px);
+    border-color: #bfdbfe;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    transform: translateY(-2px);
 }
 
-.short-question-chapter-card:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.3);
+/* Focus */
+
+.short-question-chapter-card:focus-within {
+    outline: 2px solid #93c5fd;
     outline-offset: 3px;
 }
 
-/* Top */
+/* =========================================
+   Card Header
+========================================= */
 
-.short-question-chapter-card__top {
+.short-question-chapter-card__header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
+    margin-bottom: 12px;
 }
+
+/* Book Icon */
 
 .short-question-chapter-card__icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    color: #2563eb;
-    background: #eff6ff;
+    width: 42px;
+    height: 42px;
     border-radius: 10px;
-    font-size: 24px;
+    background: #eff6ff;
+    color: #2563eb;
 }
+
+/* Question Count */
 
 .short-question-chapter-card__count {
     color: #64748b;
     font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
 }
 
-/* Content */
+/* =========================================
+   Chapter Title
+========================================= */
 
-.short-question-chapter-card__content {
-    width: 100%;
-    min-width: 0;
-}
-
-.short-question-chapter-card__content h3 {
-    margin: 0;
-    color: #1e293b;
+.short-question-chapter-card__title {
+    margin: 0 0 15px;
+    color: #0f172a;
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-/* Button */
+/* =========================================
+   View All Link
+========================================= */
 
-.short-question-chapter-card__button {
-    width: 100%;
-    min-height: 42px;
+.short-question-chapter-card__link {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    color: #ffffff;
-    background: #2563eb;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 36px;
+    margin-top: auto;
+    padding: 8px 14px;
+    box-sizing: border-box;
+    border: none;
     border-radius: 8px;
-    font-size: 14px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
     font-weight: 600;
-    transition: background 0.2s ease;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
 }
 
-.short-question-chapter-card__button span {
-    font-size: 18px;
-}
-
-.short-question-chapter-card:hover .short-question-chapter-card__button {
+.short-question-chapter-card__link:hover {
     background: #1d4ed8;
+    color: #ffffff;
 }
 
-/* Empty State */
+.short-question-chapter-card__link:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Empty State
+========================================= */
 
 .short-question-chapters__empty {
+    box-sizing: border-box;
     width: 100%;
-    padding: 35px 20px;
+    padding: 40px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
     text-align: center;
     color: #64748b;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
 }
 
-/* Tablet */
+.short-question-chapters__empty h3 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+}
 
-@media (max-width: 900px) {
-    .short-question-chapters__grid {
+.short-question-chapters__empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   Loading State
+========================================= */
+
+.short-question-chapters__loading {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.short-question-chapters__skeleton {
+    min-height: 164px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: short-question-shimmer 1.5s infinite;
+}
+
+@keyframes short-question-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================
+   Tablet
+========================================= */
+
+@media (max-width: 1024px) {
+    .short-question-chapters__grid,
+    .short-question-chapters__loading {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Mobile */
+/* =========================================
+   Mobile
+========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .short-question-chapters {
         gap: 18px;
     }
 
-    .short-question-chapters__grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .short-question-chapter-card {
-        padding: 16px;
-        gap: 15px;
-    }
-
-    .short-question-chapter-card__icon {
-        width: 42px;
-        height: 42px;
-        font-size: 21px;
-    }
-
-    .short-question-chapter-card__content h3 {
-        font-size: 17px;
+    .short-question-chapters__header {
+        align-items: flex-start;
+        gap: 8px;
     }
 
     .short-question-chapters__header h2 {
-        font-size: 19px;
+        font-size: 21px;
+    }
+
+    .short-question-chapters__header p {
+        font-size: 14px;
+    }
+
+    .short-question-chapters__grid,
+    .short-question-chapters__loading {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .short-question-chapter-card {
+        min-height: 155px;
+        padding: 15px;
+    }
+
+    .short-question-chapter-card__title {
+        font-size: 17px;
+    }
+
+    .short-question-chapter-card__link {
+        min-height: 36px;
     }
 }
 
-/* Small Mobile */
+/* =========================================
+   Small Mobile
+========================================= */
 
 @media (max-width: 380px) {
+    .short-question-chapters__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .short-question-chapter-card {
         padding: 14px;
     }
 
-    .short-question-chapters__header {
-        align-items: flex-start;
+    .short-question-chapter-card__count {
+        font-size: 12px;
     }
 }
 
-/* Reduced Motion */
+/* =========================================
+   Reduced Motion
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .short-question-chapter-card,
-    .short-question-chapter-card__button {
+    .short-question-chapter-card__link,
+    .short-question-chapters__skeleton {
+        animation: none;
         transition: none;
     }
 
     .short-question-chapter-card:hover {
         transform: none;
+    }
+}
+
+/* =========================================
+   Print
+========================================= */
+
+@media print {
+    .short-question-chapter-card {
+        border: 1px solid #999999;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .short-question-chapter-card__link {
+        border: 1px solid #000000;
+        background: transparent;
+        color: #000000;
     }
 }

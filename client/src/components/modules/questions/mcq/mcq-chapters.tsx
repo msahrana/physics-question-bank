@@ -11,12 +11,20 @@ import MCQChapterCard from './components/mcq-chapter-card';
 
 import type { IChapter, IMCQQuestionResponse } from '@/interface';
 
-const MCQChapters = () => {
+type MCQChaptersProps = {
+    courseSlug: string;
+};
+
+const MCQChapters = ({ courseSlug }: MCQChaptersProps) => {
     // Get all chapters
     const { data: chapterResponse } = useSuspenseGetAllChapters();
 
-    // Extract chapter array from API response
-    const chapterList: IChapter[] = chapterResponse.data ?? [];
+    const allChapters: IChapter[] = chapterResponse?.data ?? [];
+
+    // Filter chapters by selected course
+    const chapterList = allChapters.filter(
+        (chapter) => chapter.course?.slug === courseSlug,
+    );
 
     // Get published MCQ count for each chapter
     const questionCountQueries = useQueries({
@@ -66,6 +74,7 @@ const MCQChapters = () => {
                                 chapterId={chapter.id}
                                 title={chapter.title}
                                 questionCount={countQuery?.data ?? 0}
+                                courseSlug={courseSlug}
                             />
                         );
                     })}
@@ -73,7 +82,6 @@ const MCQChapters = () => {
             ) : (
                 <div className="mcq-questions__empty">
                     <h3>কোনো অধ্যায় পাওয়া যায়নি</h3>
-
                     <p>এই কোর্সে এখনো কোনো অধ্যায় যুক্ত করা হয়নি।</p>
                 </div>
             )}

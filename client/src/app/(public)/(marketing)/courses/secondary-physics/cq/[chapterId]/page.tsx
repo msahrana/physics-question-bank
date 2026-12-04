@@ -1,24 +1,11 @@
 import { Suspense } from 'react';
-
+import GlobalLoading from '@/app/loading';
 import CQQuestions from '@/components/modules/questions/cq/cq-questions';
 
 interface PageProps {
     params: Promise<{
         chapterId: string;
     }>;
-}
-
-function CQQuestionsSkeleton() {
-    return (
-        <div className="space-y-6">
-            {[1, 2, 3].map((item) => (
-                <div
-                    key={item}
-                    className="h-48 animate-pulse rounded-xl border bg-gray-100"
-                />
-            ))}
-        </div>
-    );
 }
 
 async function CQChapterContent({ params }: PageProps) {
@@ -29,7 +16,7 @@ async function CQChapterContent({ params }: PageProps) {
 
 export default function CQChapterPage({ params }: PageProps) {
     return (
-        <Suspense fallback={<CQQuestionsSkeleton />}>
+        <Suspense fallback={<GlobalLoading />}>
             <CQChapterContent params={params} />
         </Suspense>
     );
